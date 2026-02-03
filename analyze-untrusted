@@ -1,0 +1,21 @@
+#!/bin/bash
+set -e
+
+PROJECT_PATH="${1:-.}"
+ABSOLUTE_PATH=$(cd "$PROJECT_PATH" && pwd)
+
+echo "============================================"
+echo "Claude Sandbox - Untrusted Code Analysis"
+echo "============================================"
+echo "Target:    $ABSOLUTE_PATH"
+echo "Mode:      Read-only mount, no network"
+echo "============================================"
+echo ""
+
+docker run -it --rm \
+  -v "$ABSOLUTE_PATH:/project:ro" \
+  -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
+  --network=none \
+  --memory=2g \
+  --cpus=1 \
+  claude-sandbox
